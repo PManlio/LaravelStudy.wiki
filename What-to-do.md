@@ -37,7 +37,45 @@ Route::get('/about', function () {
 ```
 ###### it is obvious that in the main page you gotta write a `<a href='/about'></a>` sort of link, but i guess you're smart enogh :D 
 
-To be continued
+
+# Using Layout files
+In the folder views, you can create a layout file, say `layout.blade.php` in which you put the "skeleton" of your site, like a basic template in which you have a navbar, a footer, an header et similia.
+But how to put in our layout what we need in a particular page?
+
+Use `@yield('ContentName)`
+so we can go back in about.blade.php file, delete all of the content equal to the one contained in our layout.blade.php file and write:
 ```php
-// episodio 4: https://laracasts.com/series/laravel-from-scratch-2018/episodes/4
+@extends('layout')
 ```
+For instance, if you have to extend a page inside an internal folder (folder wich **has to be** inside your `views` folder), you can write
+```php
+@extends('foldername.file')
+```
+or
+```php
+@extends('foldername/file')
+```
+
+Now we can write our section which will be put where we wrote `@yeld('ContentName')` in the layout file
+```php
+extends('layout')
+@section('ContentName')
+    <h1>This words will appear instead of the yeld!</h1>
+@endsection
+```
+
+We can add also a "default" value after the 'contentname' like `@yield('title', 'My Site!')` which will be loaded if the `@section('title')` won't be found.
+
+You can pass attributes in the @section directly inline, for example:
+say we got our layout.blade.php like this:
+```php
+<title>@yield('title', 'DefaultName')</title>
+```
+going into our about.blade.php we simply write
+```php
+@extends('layout')
+@section('title', 'About us')
+```
+It's a useful way to save space into our editor if we really don't have to create a block-section.
+
+// episode 5
