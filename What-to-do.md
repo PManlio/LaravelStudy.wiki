@@ -78,4 +78,147 @@ going into our about.blade.php we simply write
 ```
 It's a useful way to save space into our editor if we really don't have to create a block-section.
 
-// episode 5
+# Passing datas to views
+Suppose you want to see some tasks in a page, say in the homepage.
+
+Go in the routes folder and open `web.php`
+```php
+Route::get('/', function () {
+    $tasks = [
+        'go to the store',
+        'go to the market',
+        'go to work'
+    ];
+    
+    return view('welcome', [
+        'tasks' => $tasks
+    ]);
+});
+```
+So we created a variable `$tasks` and when we return the view `welcome` we will return that variable's content in the section in `welcome.blade.php` that will contain the name `tasks` in this way:
+```php
+@extends('layout')
+
+@section('content')
+<h1>My first website!</h1>
+
+<ul>
+    <?php foreach ($tasks as task) : ?>
+        <li><?= $task; ?></li>
+    <?php endforeach; ?>
+</ul>
+@endsection
+```
+
+This was the traditional php version of the code. Laravel give us a simpler syntax. Rewriting this last peace of code:
+```php
+@extends('layout')
+
+@section('content')
+<h1>My first website!</h1>
+
+<ul>
+    @foreach($tasks as $task)
+        <li>{{ $task; }}</li>
+    @endforeach
+</ul>
+@endsection
+```
+
+Last few information for this page, I swear.
+In the routes/web.php file we can add as many information we want, following informations given before. Like
+```php
+Route::get('/', function () {
+    $tasks = [
+        'go to the store',
+        'go to the market',
+        'go to work',
+        'go shopping'
+    ];
+    
+    return view('welcome', [
+        'tasks' => $tasks,
+        'foo' => '<script>alert("foobar")</script>'
+    ]);
+});
+```
+to make us return a peace of javascript code where we claim `foo` in the .blade.php file.`{{ $foo; }}` won't work.Here's quite different.
+in the `welcome.blade.php` our sintax for foo has to be different, otherwise in the foo section we'll have a pure echo of what we wrote after `'foo' =>`.
+So, here's the adjustment to do in the welcome.blade.php:
+```php
+@extends('layout')
+
+@section('content')
+<h1>My first website!</h1>
+
+{!! $foo; !!}
+
+<ul>
+    @foreach($tasks as $task)
+        <li>{{ $task; }}</li>
+    @endforeach
+</ul>
+@endsection
+```
+
+
+
+### In the welcome.php file you can write both this:
+```php
+Route::get('/', function () {
+    $tasks = [
+        'go to the store',
+        'go to the market',
+        'go to work',
+        'go shopping'
+    ];
+    
+    return view('welcome', [
+        'tasks' => $tasks,
+        'foo' => 'foo'
+    ]);
+});
+```
+or this:
+```php
+Route::get('/', function () {
+    $tasks = [
+        'go to the store',
+        'go to the market',
+        'go to work',
+        'go shopping'
+    ];
+
+    return view('welcome')->withTasks($tasks)->withFoo('foo');
+});
+```
+Laravel provides us this way to recall method in the welcome.blade.php.
+The framework see what's after `with` and knows that Tasks will be called somewhere in the file .blade.php.
+Inside of () Laravel's going to look what parameters you're passing.
+
+Parameters can be passed directly inline, like this:
+```php
+Route::get('/', function () {
+    return view('welcome')->withTasks([
+        'go to the store',
+        'go to the market',
+        'go to work',
+        'go shopping'
+    ]);
+});
+```
+
+Finally, you can pass even more parameters inline:
+```php
+Route::get('/', function () {
+    return view('welcome')->with([
+        'foo' => 'bar',
+        'tasks' => [
+            'go to the store',
+            'go to the market',
+            'go to work',
+            'go shopping'
+        ]
+    ]);
+});
+```
