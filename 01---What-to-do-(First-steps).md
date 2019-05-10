@@ -16,6 +16,8 @@ Switch inside the myfirstsite folder via `$ cd myfirstsite`
 It may happen that `composer update` doesn't work. Assure you run `$ sudo apt-get install php-mbstring` and `$ sudo apt-get install phpunit`. Plus, go open `/etc/php/7.2/cli/php.ini` and set (aka: remove the comment to) mbstring. Then turn back to your laravel website directory and run again `composer update`. The Vendor folder should be created.
 To see if it works, go try `php artisan serve`. You should get in return this message: `Laravel development server started: <http://127.0.0.1:8000>`
 
+### Remember: inside your laravel website folder, there should be a file called `.env.example`: rename it as `.env`
+### Then run `php artisan key:generate`
 
 ## First steps inside folders.
 Into the routes folder ther are a few files.
